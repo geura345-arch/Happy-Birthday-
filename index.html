@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Mundur Ulang Tahun Prince Bryan!</title>
+    <style>
+        body {
+            background: #2c3e50;
+            color: #ecf0f1;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            margin: 0;
+        }
+        .container {
+            border-radius: 15px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.2em;
+        }
+        #countdown {
+            font-size: 3em;
+            font-weight: bold;
+            margin-top: 20px;
+            letter-spacing: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Hitung Mundur Ulang Tahun ke-15 🎉</h1>
+        <p>Untuk Prince Bryan</p>
+        <div id="countdown"></div>
+        <p>Menuju 6 Oktober 2025</p>
+    </div>
+
+    <script>
+        const countdownElement = document.getElementById('countdown');
+        const birthday = new Date('October 6, 2025 00:00:00').getTime();
+
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = birthday - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownElement.innerHTML = `${days}h ${hours}j ${minutes}m ${seconds}d`;
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                countdownElement.innerHTML = "SELAMAT ULANG TAHUN!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
